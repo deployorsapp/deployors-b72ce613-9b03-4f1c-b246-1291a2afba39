@@ -5,71 +5,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>شعلة المنجم</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFB629' d='M24 2 42 12v24L24 46 6 36V12z'/%3E%3Cpath fill='%23101B32' d='m24 7 13 8v18l-13 8-13-8V15z'/%3E%3Cpath fill='none' stroke='%23F4FAFF' stroke-width='2.5' d='m12 31 10-7-4-4 13-9'/%3E%3Cpath fill='%23FFB629' d='m24 16-5 10 5-2 5 2z'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles/game-shell.css">
-<link rel="stylesheet" href="styles/identity.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFB629' d='M24 2 42 12v24L24 46 6 36V12z'/%3E%3Cpath fill='%23101B32' d='m24 7 13 8v18l-13 8-13-8V15z'/%3E%3Cpath fill='%23FFB629' d='m24 16-5 10 5-2 5 2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/responsive.css">
+<link rel="stylesheet" href="styles/animations.css">
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-<symbol id="crystal-logo" viewBox="0 0 48 48">
-<path fill="#FFB629" d="M24 2 42 12v24L24 46 6 36V12z"/>
-<path fill="#101B32" d="m24 7 13 8v18l-13 8-13-8V15z"/>
-<path fill="none" stroke="#F4FAFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m12 31 10-7-4-4 13-9"/>
-<path fill="#FFB629" d="m24 16-5 10 5-2 5 2z"/>
-</symbol>
-</svg>
-<main class="gm-shell" data-state="menu">
-<header class="gm-top">
-<a class="gm-brand" href="#top" aria-label="شعلة المنجم"><span class="gm-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></span><b>شعلة المنجم</b></a>
-<div class="gm-hud" aria-live="off">
-<span class="gm-chip"><small>النقاط</small><b data-hud="score">0</b></span>
-<span class="gm-chip"><small>الأفضل</small><b data-hud="best">0</b></span>
-<span class="gm-chip"><small>المرحلة</small><b data-hud="level">1</b></span>
-<span class="gm-chip gm-lives"><small>المحاولات</small><b data-hud="lives">3</b></span>
+<main class="shell" id="top">
+<header class="top">
+<a class="brand" href="#top">
+<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffb629" d="M24 2 42 12v24L24 46 6 36V12z"/><path fill="#101b32" d="m24 7 13 8v18l-13 8-13-8V15z"/><path fill="none" stroke="#f4faff" stroke-width="2.5" d="m12 31 10-7-4-4 13-9"/><path fill="#ffb629" d="m24 16-5 10 5-2 5 2z"/></svg>
+<span>شعلة المنجم</span>
+</a>
+<div class="hud" aria-label="حالة اللعبة">
+<div class="chip"><span>النقاط</span><b id="score">0</b></div>
+<div class="chip"><span>المرحلة</span><b id="level">1</b></div>
+<div class="chip"><span>المحاولات</span><b id="lives">3</b></div>
 </div>
-<div class="gm-tools">
-<button class="gm-icon" type="button" data-game="mute" aria-pressed="false" aria-label="كتم الصوت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="gm-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="gm-x" d="m16 9 6 6m0-6-6 6"/></svg></button>
-<button class="gm-icon" type="button" data-game="pause" aria-label="إيقاف مؤقت"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+<div class="tools">
+<button class="icon-btn" id="pauseButton" type="button" aria-label="إيقاف مؤقت"><i data-icon="pause" aria-hidden="true"></i></button>
 </div>
 </header>
-<div class="gm-frame" id="top">
-<div class="gm-stage">
-<canvas id="game" tabindex="0" aria-label="ساحة لعبة شعلة المنجم. بدّل المسارات بالسهمين وأطلق بمفتاح المسافة.">متصفحك لا يدعم عرض اللعبة.</canvas>
-<section class="gm-screen" data-screen="menu">
-<div class="gm-panel">
-<svg class="gm-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg>
-<span class="gm-kicker">مغامرة داخل المنجم</span>
+
+<div class="stage">
+<canvas id="game" width="960" height="540" tabindex="0" aria-label="لعبة شعلة المنجم. تحرك بين المسارات وأطلق على الوحوش.">متصفحك لا يدعم عرض اللعبة.</canvas>
+<section class="screen" id="menuScreen">
+<div class="panel">
 <h1>شعلة المنجم</h1>
-<p>اجمع الشظايا وأطلق على الوحوش قبل وصولها إليك.</p>
-<button class="gm-btn" type="button" data-game="start">ابدأ اللعب</button>
-<ul class="gm-keys"><li><kbd>←</kbd><kbd>→</kbd> تبديل المسار</li><li><kbd>مسافة</kbd> إطلاق</li><li><kbd>P</kbd> إيقاف مؤقت</li></ul>
+<p>امشِ بين المسارات، أطلق على الوحوش، واجمع الشظايا والزيت.</p>
+<button class="button" id="startButton" type="button">ابدأ اللعب</button>
 </div>
 </section>
-<section class="gm-screen" data-screen="pause" hidden>
-<div class="gm-panel"><h2>إيقاف مؤقت</h2><button class="gm-btn" type="button" data-game="resume">متابعة</button><button class="gm-btn ghost" type="button" data-game="restart">البدء من جديد</button></div>
+<section class="screen" id="pauseScreen" hidden>
+<div class="panel"><h2>إيقاف مؤقت</h2><div class="actions"><button class="button" id="resumeButton" type="button">متابعة</button><button class="button secondary" id="restartPause" type="button">ابدأ من جديد</button></div></div>
 </section>
-<section class="gm-screen" data-screen="over" hidden>
-<div class="gm-panel">
-<h2 class="gm-win">فزت!</h2><h2 class="gm-lose">انتهت الجولة</h2>
-<div class="gm-divider"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></div>
-<div class="gm-result"><span><small>نقاطك</small><b data-hud="score">0</b></span><span><small>أفضل نتيجة</small><b data-hud="best">0</b></span></div>
-<button class="gm-btn" type="button" data-game="restart">العب مرة ثانية</button>
-</div>
+<section class="screen" id="overScreen" hidden>
+<div class="panel"><h2>انتهت الجولة</h2><p>نقاطك: <span class="result" id="finalScore">0</span></p><button class="button" id="restartOver" type="button">العب مرة ثانية</button></div>
 </section>
 </div>
+
+<div class="pad" aria-label="أزرار التحكم">
+<div class="pad-group">
+<button type="button" id="leftButton" aria-label="تحرك لليسار">‹</button>
+<button type="button" id="rightButton" aria-label="تحرك لليمين">›</button>
 </div>
-<div class="gm-pad" dir="ltr" aria-label="أزرار التحكم">
-<div class="gm-dir"><button type="button" data-pad="left" aria-label="المسار الأيسر">‹</button><button type="button" data-pad="right" aria-label="المسار الأيمن">›</button></div>
-<div class="gm-act"><button type="button" data-pad="a" aria-label="إطلاق">إطلاق</button></div>
+<div class="pad-group"><button type="button" class="fire" id="fireButton">إطلاق</button></div>
 </div>
-<section class="gm-info">
-<article><h3>هدف الرحلة</h3><p>اجمع الشظايا واقضِ على الوحوش قبل نفاد الضوء أو المحاولات.</p></article>
-<article><h3>التحكم</h3><p>بدّل المسارات بالسهمين أو السحب، واضغط المسافة أو زر الإطلاق للنيران.</p></article>
-<article><h3>أسرار المنجم</h3><p>أطلق عدة طلقات حتى يفرغ شريط صحة الوحش. الزيت يمدّد الضوء والدرع يصدّ اصطدامًا.</p></article>
+
+<section class="info" aria-label="طريقة اللعب">
+<article><h2>واجه الوحوش</h2><p>أطلق على الوحش حتى يفرغ شريط صحته، وتجنب الاصطدام به.</p></article>
+<article><h2>تحرك وأطلق</h2><p>استخدم السهمين والمسافة، أو أزرار التحكم. ويمكنك السحب لتغيير المسار.</p></article>
+<article><h2>اجمع ما يفيدك</h2><p>الشظايا تمنحك نقاطًا، والزيت يمدد الضوء، والدرع يصد اصطدامًا.</p></article>
 </section>
-<footer class="gm-footer"><a class="gm-brand" href="#top"><span class="gm-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></span><b>شعلة المنجم</b></a><span>كل رحلة طريق جديد</span></footer>
+<footer class="footer"><a class="brand" href="#top"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffb629" d="M24 2 42 12v24L24 46 6 36V12z"/><path fill="#101b32" d="m24 7 13 8v18l-13 8-13-8V15z"/><path fill="#ffb629" d="m24 16-5 10 5-2 5 2z"/></svg><span>شعلة المنجم</span></a></footer>
 </main>
-<script src="scripts/engine.js"></script>
+
+<script src="scripts/navigation.js"></script>
 <script src="scripts/game.js"></script>
 </body>
 </html>

@@ -12,13 +12,17 @@
 
 ## ملفات التصميم
 
-- `styles/game-shell.css`
-- `styles/identity.css`
+- `styles/tokens.css`
+- `styles/base.css`
+- `styles/layout.css`
+- `styles/components.css`
+- `styles/responsive.css`
+- `styles/animations.css`
 - `styles/deployors-media.css`
 
 ## ملفات التفاعل
 
-- `scripts/engine.js`
+- `scripts/navigation.js`
 - `scripts/game.js`
 - `scripts/deployors-media.js`
 

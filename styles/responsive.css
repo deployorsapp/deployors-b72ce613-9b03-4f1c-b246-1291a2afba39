@@ -1,0 +1,2 @@
+
+@media(max-width:700px){.top{display:grid;grid-template-columns:1fr auto}.hud{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:4px}.chip{font-size:.75rem;padding:4px 8px}.info{grid-template-columns:1fr}.panel{padding:10px 16px}.panel p{font-size:.78rem;line-height:1.4;margin-bottom:8px}.panel h1,.panel h2{font-size:1.3rem}.button{min-height:40px;padding:6px 18px}.pad button{min-width:56px;height:56px}.pad button.fire{width:68px}}

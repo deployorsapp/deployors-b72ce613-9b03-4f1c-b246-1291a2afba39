@@ -1,0 +1,2 @@
+
+.button,.icon-btn,.pad button{transition:transform .2s ease,filter .2s ease,border-color .2s ease}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
