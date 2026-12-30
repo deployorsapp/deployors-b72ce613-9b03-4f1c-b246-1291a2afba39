@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-font="cairo" data-font-heading="noto-kufi-arabic">
+<head>
+<link rel="stylesheet" href="styles/deployors-media.css"><script src="scripts/deployors-media.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شعلة المنجم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23FFB629' d='M24 2 42 12v24L24 46 6 36V12z'/%3E%3Cpath fill='%23101B32' d='m24 7 13 8v18l-13 8-13-8V15z'/%3E%3Cpath fill='none' stroke='%23F4FAFF' stroke-width='2.5' d='m12 31 10-7-4-4 13-9'/%3E%3Cpath fill='%23FFB629' d='m24 16-5 10 5-2 5 2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/game-shell.css">
+<link rel="stylesheet" href="styles/identity.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="crystal-logo" viewBox="0 0 48 48">
+<path fill="#FFB629" d="M24 2 42 12v24L24 46 6 36V12z"/>
+<path fill="#101B32" d="m24 7 13 8v18l-13 8-13-8V15z"/>
+<path fill="none" stroke="#F4FAFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m12 31 10-7-4-4 13-9"/>
+<path fill="#FFB629" d="m24 16-5 10 5-2 5 2z"/>
+</symbol>
+</svg>
+<main class="gm-shell" data-state="menu">
+  <header class="gm-top">
+    <a class="gm-brand" href="#top" aria-label="شعلة المنجم"><span class="gm-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></span><b>شعلة المنجم</b></a>
+    <div class="gm-hud" aria-live="off">
+      <span class="gm-chip"><small>النقاط</small><b data-hud="score">0</b></span>
+      <span class="gm-chip"><small>الأفضل</small><b data-hud="best">0</b></span>
+      <span class="gm-chip"><small>المرحلة</small><b data-hud="level">1</b></span>
+      <span class="gm-chip gm-lives"><small>المحاولات</small><b data-hud="lives">3</b></span>
+    </div>
+    <div class="gm-tools">
+      <button class="gm-icon" type="button" data-game="mute" aria-pressed="false" aria-label="كتم الصوت"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="gm-wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="gm-x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button class="gm-icon" type="button" data-game="pause" aria-label="إيقاف مؤقت"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg></button>
+    </div>
+  </header>
+  <div class="gm-frame" id="top">
+    <div class="gm-stage">
+      <canvas id="game" tabindex="0" aria-label="ساحة لعبة شعلة المنجم. بدّل المسارات بالسهمين الأيمن والأيسر.">متصفحك لا يدعم عرض اللعبة.</canvas>
+      <section class="gm-screen" data-screen="menu">
+        <div class="gm-panel">
+          <svg class="gm-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg>
+          <span class="gm-kicker">مغامرة داخل المنجم</span>
+          <h1>شعلة المنجم</h1>
+          <p>اجمع الشظايا، تفادَ الصخور، وأبقِ المصباح مشتعلًا.</p>
+          <button class="gm-btn" type="button" data-game="start">ابدأ اللعب</button>
+          <ul class="gm-keys"><li><kbd>←</kbd><kbd>→</kbd> تبديل المسار</li><li><kbd>P</kbd> إيقاف مؤقت</li></ul>
+        </div>
+      </section>
+      <section class="gm-screen" data-screen="pause" hidden>
+        <div class="gm-panel"><h2>إيقاف مؤقت</h2><button class="gm-btn" type="button" data-game="resume">متابعة</button><button class="gm-btn ghost" type="button" data-game="restart">البدء من جديد</button></div>
+      </section>
+      <section class="gm-screen" data-screen="over" hidden>
+        <div class="gm-panel">
+          <h2 class="gm-win">فزت!</h2><h2 class="gm-lose">انتهت الجولة</h2>
+          <div class="gm-divider"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></div>
+          <div class="gm-result"><span><small>نقاطك</small><b data-hud="score">0</b></span><span><small>أفضل نتيجة</small><b data-hud="best">0</b></span></div>
+          <button class="gm-btn" type="button" data-game="restart">العب مرة ثانية</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="gm-pad" dir="ltr" aria-label="أزرار التحكم">
+    <div class="gm-dir"><button type="button" data-pad="left" aria-label="المسار الأيسر">‹</button><button type="button" data-pad="right" aria-label="المسار الأيمن">›</button></div>
+  </div>
+  <section class="gm-info">
+    <article><h3>هدف الرحلة</h3><p>اجمع الشظايا لتحصد النقاط قبل نفاد الضوء أو المحاولات.</p></article>
+    <article><h3>التحكم</h3><p>استخدم السهمين، أو اسحب يمينًا ويسارًا على ساحة اللعب.</p></article>
+    <article><h3>أسرار المنجم</h3><p>الزيت يمدّد الضوء، والدرع يصدّ اصطدامًا واحدًا.</p></article>
+  </section>
+  <footer class="gm-footer"><a class="gm-brand" href="#top"><span class="gm-logo"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#crystal-logo"></use></svg></span><b>شعلة المنجم</b></a><span>كل رحلة طريق جديد</span></footer>
+</main>
+<script src="scripts/engine.js"></script>
+<script src="scripts/game.js"></script>
+</body>
+</html>

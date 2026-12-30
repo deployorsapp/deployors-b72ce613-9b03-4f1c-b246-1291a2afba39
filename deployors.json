@@ -1,0 +1,23 @@
+{
+  "name": "شعلة المنجم",
+  "entry": "index.html",
+  "format": "static-modular",
+  "files": [
+    "index.html",
+    "styles/game-shell.css",
+    "styles/identity.css",
+    "scripts/engine.js",
+    "scripts/game.js",
+    "styles/deployors-media.css",
+    "scripts/deployors-media.js",
+    "404.html",
+    "robots.txt",
+    "site.webmanifest",
+    "package.json",
+    "vercel.json",
+    "netlify.toml",
+    ".gitignore",
+    "README.md",
+    "deployors.json"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "شعلة المنجم",
+  "short_name": "شعلة المنجم",
+  "start_url": "./index.html",
+  "display": "browser",
+  "lang": "ar",
+  "dir": "rtl"
+}
