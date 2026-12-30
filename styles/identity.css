@@ -8,9 +8,9 @@
 .gm-divider{display:flex;align-items:center;gap:.7rem;width:100%;color:var(--accent)}
 .gm-divider:before,.gm-divider:after{content:"";height:1px;background:var(--line);flex:1}
 .gm-divider svg{width:1.3rem;height:1.3rem}
-.gm-pad{justify-content:center}
-.gm-dir button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gm-pad{justify-content:space-between}
+.gm-dir button:focus-visible,.gm-act button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .gm-footer{max-width:76rem;width:100%;margin:.5rem auto 0;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.78rem}
 .gm-footer .gm-brand{font-size:.9rem}
 .gm-footer .gm-logo{width:2rem;height:2rem}
-@media(max-width:760px){.gm-hud:before,.gm-hud:after{display:none}.gm-mark{width:7rem;height:7rem}.gm-footer{flex-wrap:wrap}.gm-panel p{display:block;font-size:.72rem;line-height:1.4}.gm-screen{padding:.4rem}.gm-pad button{width:3.4rem;height:3.4rem}}
+@media(max-width:760px){.gm-hud:before,.gm-hud:after{display:none}.gm-mark{width:7rem;height:7rem}.gm-footer{flex-wrap:wrap}.gm-panel p{display:block;font-size:.72rem;line-height:1.4}.gm-screen{padding:.4rem}.gm-pad button{width:3.4rem;height:3.4rem}.gm-act button[data-pad="a"]{font-size:1rem}}
